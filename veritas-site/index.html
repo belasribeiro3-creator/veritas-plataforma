@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERITAS — A camada de verdade para toda a internet</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        html { scroll-behavior: smooth; } /* Rolagem suave entre seções */
+        :root {
+            --azul: #165DFF;
+            --azul-escuro: #0E4BD6;
+            --escuro: #0F172A;
+            --claro: #F8FAFC;
+            --sucesso: #10B981;
+            --aviso: #F59E0B;
+            --sombra: 0 4px 20px rgba(22, 93, 255, 0.12);
+        }
+        body { background: var(--claro); color: var(--escuro); line-height: 1.7; }
+
+        header { background: white; box-shadow: var(--sombra); position: sticky; top: 0; z-index: 100; }
+        .navegacao { max-width: 1200px; margin: 0 auto; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--azul); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .menu { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .menu a { color: var(--escuro); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .menu a:hover { color: var(--azul); }
+        .btn { background: var(--azul); color: white; padding: 0.7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background 0.3s; border: none; cursor: pointer; font-size: 1rem; display: inline-block; }
+        .btn:hover { background: var(--azul-escuro); }
+        .btn-claro { background: transparent; color: var(--azul); border: 2px solid var(--azul); }
+        .btn-claro:hover { background: var(--azul); color: white; }
+
+        .principal { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .texto-principal h1 { font-size: 3rem; margin-bottom: 1.5rem; color: var(--escuro); line-height: 1.2; }
+        .texto-principal p { font-size: 1.2rem; margin-bottom: 2rem; color: #475569; }
+        .botoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .destaque { background: white; border: 2px solid var(--azul); border-radius: 16px; padding: 2rem; box-shadow: var(--sombra); transition: transform 0.3s; cursor: pointer; }
+        .destaque:hover { transform: translateY(-5px); }
+        .cabecalho-selo { font-weight: 600; color: var(--azul); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; }
+        .item-selo { margin: 0.7rem 0; font-size: 0.98rem; display: flex; align-items: center; gap: 0.5rem; }
+        .ok { color: var(--sucesso); font-weight: 500; }
+        .aviso { color: var(--aviso); font-weight: 500; }
+        .separador { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid #E2E8F0; }
+
+        .secao { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .fundo-branco { background: white; margin: 0; max-width: 100%; }
+        .conteudo-secao { max-width: 1200px; margin: 0 auto; }
+        .titulo-secao { text-align: center; font-size: 2.2rem; margin-bottom: 3rem; color: var(--escuro); }
+        .texto-sobre { font-size: 1.15rem; color: #475569; max-width: 800px; margin: 0 auto; text-align: center; line-height: 1.8; }
+        .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .cartao { background: var(--claro); padding: 2.2rem; border-radius: 12px; border-left: 5px solid var(--azul); transition: all 0.3s; }
+        .cartao:hover { transform: translateY(-5px); box-shadow: var(--sombra); }
+        .cartao h3 { margin-bottom: 1rem; color: var(--azul); font-size: 1.3rem; }
+        .lista-beneficios { margin-top: 1rem; padding-left: 1.2rem; }
+        .lista-beneficios li { margin: 0.5rem 0; color: #475569; }
+
+        .formulario { max-width: 600px; margin: 0 auto; background: var(--claro); padding: 2.5rem; border-radius: 12px; box-shadow: var(--sombra); }
+        .grupo-form { margin-bottom: 1.5rem; }
+        .grupo-form label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--escuro); }
+        .grupo-form input, .grupo-form textarea { width: 100%; padding: 0.8rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 1rem; }
+        .grupo-form textarea { min-height: 150px; resize: vertical; }
+
+        footer { background: var(--escuro); color: white; padding: 3rem 2rem; margin-top: 2rem; }
+        .conteudo-rodape { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .conteudo-rodape p { margin-bottom: 1rem; opacity: 0.8; }
+
+        @media(max-width: 900px){
+            .principal { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+            .texto-principal h1 { font-size: 2.2rem; }
+            .titulo-secao { font-size: 1.8rem; }
+            .navegacao { justify-content: center; }
+            .menu { justify-content: center; margin-top: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navegacao">
+        <a href="#" class="logo">🔹 VERITAS</a>
+        <div class="menu">
+            <a href="#sobre">Sobre</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#criadores">Para Criadores</a>
+            <a href="#contato">Contato</a>
+            <a href="#cadastro" class="btn">Começar Agora</a>
+        </div>
+    </nav>
+</header>
+
+<section class="principal">
+    <div class="texto-principal">
+        <h1>A internet finalmente com confiança e valor justo</h1>
+        <p>Verifique a verdade de qualquer conteúdo, saiba quem é o autor real e receba pelo seu trabalho — sem algoritmos que manipulam ou empresas que ficam com tudo o que é seu.</p>
+        <div class="botoes">
+            <a href="#recursos" class="btn">Conhecer a Verificação</a>
+            <a href="#criadores" class="btn-claro">Saiba Mais</a>
+        </div>
+    </div>
+    <div class="destaque">
+        <div class="cabecalho-selo">🔹 VERITAS — Registro Verificado</div>
+        <div class="item-selo">📌 Conteúdo: Relatório sobre Energias Limpas</div>
+        <div class="item-selo ok">✅ Autoria: Instituto de Pesquisas Energéticas</div>
+        <div class="item-selo">🗓️ Publicado em: 12/07/2026 — 09h14</div>
+        <div class="item-selo">🔗 Fonte Original: <a href="#" style="color:var(--azul)">Link Oficial da Publicação</a></div>
+        <div class="item-selo ok">🛡️ Integridade: Nenhuma alteração detectada após publicação</div>
+        <div class="item-selo">📊 Pontuação de Confiança: 98/100</div>
+        <div class="item-selo separador">💰 Valor gerado por esse acesso: R$ 0,02</div>
+        <div class="item-selo ok">✨ Criador recebe: R$ 0,018 (90% do valor total)</div>
+    </div>
+</section>
+
+<section class="secao fundo-branco" id="sobre">
+    <div class="conteudo-secao">
+        <h2 class="titulo-secao">Sobre a VERITAS</h2>
+        <p class="texto-sobre">Criamos a VERITAS porque a internet perdeu o seu caminho. Hoje ela funciona como uma máquina de capturar atenção e extrair valor: informações falsas se espalham rápido, criadores recebem quase nada pelo seu trabalho e nossos dados são usados sem que nós saibamos ou ganhemos nada.<br><br>Não somos uma nova rede social. Somos a <strong>camada de confiança</strong> que funciona em cima de todo o conteúdo que já existe na rede. Nossa missão é devolver a verdade, a autoria e o valor justo para cada pessoa que produz ou consome informação na internet.</p>
+    </div>
+</section>
+
+<section class="secao" id="recursos">
+    <div class="conteudo-secao">
+        <h2 class="titulo-secao">Como a VERITAS funciona</h2>
+        <div class="grade">
+            <div class="cartao">
+                <h3>🛡️ Verificação Total</h3>
+                <p>Rastreamos origem, autoria e qualquer alteração feita em qualquer conteúdo na rede. Tudo registrado de forma imutável e transparente, sem possibilidade de fraude.</p>
+            </div>
+            <div class="cartao">
+                <h3>💸 Valor ao Criador</h3>
+                <p>Quem produz o conteúdo fica com 90% de todo o valor gerado. Nenhuma taxa abusiva, nenhum corte escondido — o reconhecimento e o lucro vão para quem realmente trabalhou.</p>
+            </div>
+            <div class="cartao">
+                <h3>🔒 Seus Dados, Suas Regras</h3>
+                <p>Nunca vendemos suas informações pessoais. Você decide o que compartilha, e se dados anonimizados forem usados para pesquisas, uma parte do valor volta para a comunidade.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao fundo-branco" id="criadores">
+    <div class="conteudo-secao">
+        <h2 class="titulo-secao">Para Criadores de Conteúdo</h2>
+        <div class="grade">
+            <div class="cartao">
+                <h3>✅ Ganhe pelo que você faz</h3>
+                <p>Cada acesso, cada compartilhamento e cada uso do seu conteúdo gera valor — e a maior parte fica com você. Sem depender apenas de publicidade ou de quantos cliques você consegue.</p>
+                <ul class="lista-beneficios">
+                    <li>90% de todo o valor gerado</li>
+                    <li>Pagamento direto e transparente</li>
+                    <li>Seu trabalho protegido contra cópias indevidas</li>
+                </ul>
+            </div>
+            <div class="cartao">
+                <h3>🛡️ Proteja a sua obra</h3>
+                <p>Qualquer conteúdo que você publicar fica registrado com a sua identidade original. Ninguém pode alterar, roubar ou usar o seu trabalho sem que isso seja detectado e creditado para você.</p>
+            </div>
+            <div class="cartao">
+                <h3>📈 Cresça de forma verdadeira</h3>
+                <p>Você não precisa produzir conteúdo manipulador ou viral para ganhar dinheiro. Aqui, o que vale é a qualidade, a verdade e o reconhecimento real do seu público.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao" id="contato">
+    <div class="conteudo-secao">
+        <h2 class="titulo-secao">Entre em Contato</h2>
+        <form class="formulario">
+            <div class="grupo-form">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" required>
+            </div>
+            <div class="grupo-form">
+                <label for="email">Seu e-mail</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="grupo-form">
+                <label for="mensagem">Sua mensagem</label>
+                <textarea id="mensagem" required></textarea>
+            </div>
+            <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+    </div>
+</section>
+
+<!-- Seção simples para o botão "Começar Agora" -->
+<section class="secao fundo-branco" id="cadastro">
+    <div class="conteudo-secao">
+        <h2 class="titulo-secao">Comece a usar a VERITAS</h2>
+        <p class="texto-sobre">Em breve disponibilizaremos o cadastro para criadores e usuários. Fique de olho!</p>
+    </div>
+</section>
+
+<footer>
+    <div class="conteudo-rodape">
+        <p><strong>VERITAS</strong> — A camada de verdade para toda a internet.</p>
+        <p>© 2026 Todos os direitos reservados. Construído para devolver a confiança e a justiça à rede.</p>
+    </div>
+</footer>
+
+<script>
+document.querySelector('.destaque').addEventListener('click', () => {
+    alert('Esse selo aparece automaticamente em todo conteúdo verificado, em qualquer lugar da internet!');
+});
+
+document.querySelector('.formulario').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Mensagem enviada! Em breve entraremos em contato.');
+    e.target.reset();
+});
+</script>
+
+</body>
+</html>
